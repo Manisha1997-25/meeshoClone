@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeeshoClone</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* first navbar */
+        /* .first-navbar{
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+        } */
+        
+        /* Second Navbar */
+        /* .Second-navbar{
+            position: sticky;
+            top: 70px;
+            z-index: 1049;
+        } */
+        .navbar .nav-link {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .navbar .nav-link:hover {
+            color: #9F2089;
+            border-bottom: 3px solid #9F2089;
+        }
+
+        .dropdown-item:hover {
+            color: #9F2089;
+            background: white;
+        }
+
+        .category_scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        /* BigImage */
+        .bordBox {
+            border: 1px solid #e3adc8;
+            padding-bottom: 15px;
+            padding-top: 15px;
+            margin-left: 20px;
+            margin-right: 20px;
+            border-radius: 10px;
+            background-color: aliceblue;
+        }
+
+        .rightLine {
+            border-right: 3px solid #f9e5ef;
+            padding-right: 15px;
+        }
+        
+        /* card */
+        .category-img {
+            width: 180px;
+            height: 170px;
+            object-fit: cover;
+            background-color: #c39eba;
+            border-radius: 50% 50% 10% 10%;
+            padding: 5px;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-img:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-section {
+            background-color: #2b1813;
+            background: linear-gradient(rgba(43, 24, 19, 0.5), rgba(43,24,19,0.8)), url(bannerr.png);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow-x: hidden;
+        }
+
+        .hero-img {
+            height: 600px;
+            object-fit: cover;
+            width: 100%;
+            
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 8%;
+            transform: translateY(-50%);
+        }
+
+        .hero-content h1 {
+            font-size: 90px;
+            font-weight: bold;
+        }
+
+        .hero-content h3 {
+            margin-top: 20px;
+            font-size: 35px;
+        }
+
+        .right-bg {
+            background: #2b1813;
+            display: flex;
+            align-items: center;
+        }
+
+        .category-card {
+            text-align: center;
+            padding: 15px;
+            transition: 0.3s ease;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50% 50% 10% 10%;
+        }
+
+        .category-card h5 {
+            color: #fff;
+            margin-top: 12px;
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+        }
+
+        .btnStyle{
+            background-color: #2b1813;
+            color: #D4AF37;
+            border: 1px solid yellow;
+        }
+        .clr{
+            color:#D4AF37 ;
+        }
+
+
+
+        /* Show dropdown on hover */
+        @media screen and(max-width:576px) {
+
+            .nav-item.dropdown:hover .dropdown-menu {
+                display: block;
+            }
+
+            .dropdown-menu {
+                left: 0;
+                right: 0;
+                top: 100%;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+<section class="sticky-top">
+    <nav id="Sec1" class=" navbar navbar-expand-lg bg-white">
+        
+            <div class="headerDiv">
+                <div class="logo">
+                    <img src="./meesho1.png" alt="" class="logoImg">
+                </div>
+                <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Try Saree, Kurti or Search by Product Code" size="35"
+                        class="searchItem">
+                </div>
+                <div class="divHeaderItem">
+                    <div class="divSupply">
+                        <a href="#">
+                            <span>Become a Supplier</span>
+                        </a>
+                    </div>
+
+                    <div class="divSupply">
+                        <a href="https://www.meesho.com/">
+                            <span>Investor Relations</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="divHeaderItem1">
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                        <i class="fa-regular fa-user"></i><br>
+                        <span>Login</span>
+                    </button>
+                    <div class="iconBox">
+                        <a href="#">
+                            <i class="fa-solid fa-cart-arrow-down"></i><br>
+                            <span>Cart</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+    </nav>
+    
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header " style="background-color: purple;">
+                    <h1 class="modal-title fs-5 " id="exampleModalLabel">Login Here</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="container">
+                        <form action="">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="floatingInput"
+                                    placeholder="name@example.com">
+                                <label for="floatingInput">Email address</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="password" class="form-control" id="floatingPassword"
+                                    placeholder="Password">
+                                <label for="floatingPassword">Password</label>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                                <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                            </div>
+                            <button type="submit" class="btn" style="background-color: purple;">Submit</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div> -->
+            </div>
+        </div>
+    </div>
+    <!-- Second Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white border-top border-bottom shadow-sm py-0">
+        <div class="container-fluid">
+            <div class="category_scroll">
+
+                <ul class="navbar-nav mx-auto flex-nowrap">
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Popular</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Kurti, Saree & Lehenga</a>
+                    </li>
+
+                    <li class="nav-item dropdown position-static">
+                        <a class="nav-link px-3 py-3" href="#">Women Western</a>
+                        <div class="dropdown-menu w-100 border-0 shadow-lg mt-0">
+                            <div class="container py-4">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <h6 class="text-danger">All Women Ethnic</h6>
+
+                                        <a class="dropdown-item" href="#">View All</a>
+                                        <a class="dropdown-item" href="#">Sarees</a>
+                                        <a class="dropdown-item" href="#">Kurtis</a>
+                                        <a class="dropdown-item" href="#">Kurta Sets</a>
+                                        <a class="dropdown-item" href="#">Dress Material</a>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <h6 class="text-danger">Bottom Wear</h6>
+
+                                        <a class="dropdown-item" href="#">Leggings</a>
+                                        <a class="dropdown-item" href="#">Palazzos</a>
+                                        <a class="dropdown-item" href="#">Skirts</a>
+                                        <a class="dropdown-item" href="#">Pants</a>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <h6 class="text-danger">Innerwear</h6>
+
+                                        <a class="dropdown-item" href="#">Bra</a>
+                                        <a class="dropdown-item" href="#">Panties</a>
+                                        <a class="dropdown-item" href="#">Thermals</a>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <h6 class="text-danger">Sleepwear</h6>
+
+                                        <a class="dropdown-item" href="#">Night Suit</a>
+                                        <a class="dropdown-item" href="#">Nightdress</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Women Ethnic -->
+                    <li class="nav-item dropdown position-static">
+
+                        <a class="nav-link px-3 py-3" href="#">
+                            Lingerie
+                        </a>
+
+                        <div class="dropdown-menu w-100 border-0 shadow-lg mt-0">
+
+                            <div class="container py-4">
+
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <h6 class="text-danger">All Women Ethnic</h6>
+
+                                        <a class="dropdown-item" href="#">View All</a>
+                                        <a class="dropdown-item" href="#">Sarees</a>
+                                        <a class="dropdown-item" href="#">Kurtis</a>
+                                        <a class="dropdown-item" href="#">Kurta Sets</a>
+                                        <a class="dropdown-item" href="#">Dress Material</a>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <h6 class="text-danger">Bottom Wear</h6>
+
+                                        <a class="dropdown-item" href="#">Leggings</a>
+                                        <a class="dropdown-item" href="#">Palazzos</a>
+                                        <a class="dropdown-item" href="#">Skirts</a>
+                                        <a class="dropdown-item" href="#">Pants</a>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <h6 class="text-danger">Innerwear</h6>
+
+                                        <a class="dropdown-item" href="#">Bra</a>
+                                        <a class="dropdown-item" href="#">Panties</a>
+                                        <a class="dropdown-item" href="#">Thermals</a>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <h6 class="text-danger">Sleepwear</h6>
+
+                                        <a class="dropdown-item" href="#">Night Suit</a>
+                                        <a class="dropdown-item" href="#">Nightdress</a>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Men</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Kids & Toyes</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Home & Kitchen</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Beauty & Health</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Jewellery & Accessories</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Bags & Footwear</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Electronics</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Watches</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Sports and Fitness</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Car & Motorbike</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Office Supplies & Stationery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Grocery</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Books</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Pet Supplies</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-3" href="#">Musical Instruments</a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+</section>
+<div class="container-fluid px-0 pb-3" style="background-color: #f9e5ef;">
+        <img src="./bigImg.png" alt="" class="img-fluid">
+        <div class="bordBox d-flex gap-4 mt-3 justify-content-center">
+            <div class="rightLine">7 Days Easy Returns</div>
+            <div class="rightLine">Cash on Delivery</div>
+            <div>Lowest Prices</div>
+        </div>
+
+</div>
+<section class="container py-4">
+        <div class="row text-center g-4">
+            <div class="col-6 col-md-3 col-lg">
+                <img src="./card1.jpg" alt="" class="img-fluid category-img">
+                <p class="mt-3">Ethenic Wear</p>
+            </div>
+            <div class="col-6 col-md-3 col-lg">
+                <img src="./cardd2.jpg" alt="" class="img-fluid category-img">
+                <p class="mt-3">Western Dresses</p>
+            </div>
+            <div class="col-6 col-md-3 col-lg">
+                <img src="./card3.jpg" alt="" class="img-fluid category-img">
+                <p class="mt-3">Menswear</p>
+            </div>
+            <div class="col-6 col-md-3 col-lg">
+                <img src="./card4.jpg" alt="" class="img-fluid category-img">
+                <p class="mt-3">Footwear</p>
+            </div>
+            <div class="col-6 col-md-3 col-lg">
+                <img src="./card5.jpg" alt="" class="img-fluid category-img">
+                <p class="mt-3">Home Decor</p>
+            </div>
+            <div class="col-6 col-md-3 col-lg">
+                <img src="./card6.jpg" alt="" class="img-fluid category-img">
+                <p class="mt-3">Beauty</p>
+            </div>
+            <div class="col-6 col-md-3 col-lg">
+                <img src="./card7.jpg" alt="" class="img-fluid category-img">
+                <p class="mt-3">Accessories</p>
+            </div>
+            <div class="col-6 col-md-3 col-lg">
+                <img src="./card8.jpg" alt="" class="img-fluid category-img">
+                <p class="mt-3">Groceries</p>
+            </div>
+        </div>
+</section>
+<section class="container-fluid px-0 m-0">
+        <div class="row g-0 hero-section">
+
+            <!-- Left Banner -->
+            <div class="col-lg-8 position-relative">
+
+                <img src="bannerr.png" class="img-fluid hero-img" alt="">
+                
+
+                <div class="hero-content text-white">
+                    <h1 class="display-1 clr fw-bold">Gold</h1>
+                    <h3 class="clr">Products you Love.Quality we Trust.</h3>
+
+                    <button class="btn btnStyle btn-lg px-5 py-3 fs-2 mt-3">
+                        Shop Now
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Right Side -->
+            <div class="col-lg-4 right-bg">
+
+                <div class="row g-3 justify-content-center py-5">
+
+                    <div class="col-5">
+                        <div class="category-card">
+                            <img src="lehenga.jpg" class="img-fluid" alt="">
+                            <h5>Lehengas</h5>
+                        </div>
+                    </div>
+
+                    <div class="col-5">
+                        <div class="category-card">
+                            <img src="menswear.jpeg" class="img-fluid" alt="">
+                            <h5>Menswear</h5>
+                        </div>
+                    </div>
+
+                    <div class="col-5">
+                        <div class="category-card">
+                            <img src="saree.jpg" class="img-fluid" alt="">
+                            <h5>Sarees</h5>
+                        </div>
+                    </div>
+
+                    <div class="col-5">
+                        <div class="category-card">
+                            <img src="jwell.jpg" class="img-fluid" alt="">
+                            <h5>Jewellery</h5>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+</section>
+<section>
+    
+</section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
